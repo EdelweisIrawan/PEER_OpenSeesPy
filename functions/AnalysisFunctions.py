@@ -1,5 +1,7 @@
 import openseespy.opensees as op
 import random
+import numpy as np
+
 N = 1
 kN = 1000*N
 mm = 1
@@ -459,7 +461,7 @@ def PushoverDcD(dispMax, du = 0.0001*mm):
 
 
 
-def CyclicAnalysisDcL(loadProtocol = [0.02,0.05], Nrepeat = [2,2], dx = 1*mm, n = 21):
+def CyclicAnalysisDcL(config):
     
     """
     Displacement control with displacement. More finicky that force controll but will handle most situations thrown at it.
@@ -467,7 +469,7 @@ def CyclicAnalysisDcL(loadProtocol = [0.02,0.05], Nrepeat = [2,2], dx = 1*mm, n 
     Figures out what change in force is needed to get a specific input
     """      
     
-    ControlNode = n
+    ControlNode = config.n_nodes
     ControlNodeDof = 1
     dForce = 0.1*kN # the reference load
     
@@ -496,11 +498,12 @@ def CyclicAnalysisDcL(loadProtocol = [0.02,0.05], Nrepeat = [2,2], dx = 1*mm, n 
     op.record()
     print('start')
     nn = 0
-    for x, Ncycle in zip(loadProtocol, Nrepeat):
+    dx = config.loadProtocol.dx
+    for x, Ncycle in zip(np.array(config.loadProtocol.Peak) * 0.01 * config.specimen.length, config.loadProtocol.Cycle):
         
         # If the load protocol uses, then upate this term with 
         for ii in range(Ncycle):            
-            op.integrator('DisplacementControl', ControlNode, ControlNodeDof, dx, 10, dx/1000, dx*10)
+            op.integrator('DisplacementControl', ControlNode, ControlNodeDof, dx, 100, dx/1000, dx*10)
             while (op.nodeDisp(ControlNode, ControlNodeDof) < x):
                 ok = op.analyze(1)
                 nn+=1
@@ -512,7 +515,7 @@ def CyclicAnalysisDcL(loadProtocol = [0.02,0.05], Nrepeat = [2,2], dx = 1*mm, n 
                     return
                 
             # The negative cycle.
-            op.integrator('DisplacementControl', ControlNode, ControlNodeDof, -dx, 10, -dx*10000, -dx/1000)
+            op.integrator('DisplacementControl', ControlNode, ControlNodeDof, -dx, 100, -dx*10, -dx/1000)
             while (op.nodeDisp(ControlNode, ControlNodeDof) > -x):
                 ok = op.analyze(1)
                 nn+=1
@@ -523,7 +526,7 @@ def CyclicAnalysisDcL(loadProtocol = [0.02,0.05], Nrepeat = [2,2], dx = 1*mm, n 
                     print('Ending analysis')
                     op.wipe()
                     return 
-            print(f"==============================================================================================================={x}")
+            print("="*40 + str(x) + "="*40)
     print()
     print("# Analysis Complete #")
 
