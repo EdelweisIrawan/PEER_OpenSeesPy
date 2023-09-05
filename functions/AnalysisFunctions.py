@@ -1,4 +1,5 @@
 import openseespy.opensees as op
+import opsvis as ops
 import random
 import numpy as np
 
@@ -471,16 +472,47 @@ def CyclicAnalysisDcL(config):
     
     ControlNode = config.n_nodes
     ControlNodeDof = 1
+    vload = config.loadProtocol.Axial
     dForce = 0.1*kN # the reference load
     
+    # ================= Gravity Load =================
+    op.timeSeries('Linear', 1)
+    op.pattern('Plain', 1, 1)
+    op.load(ControlNode, 0.0, vload, 0.0)  
+    
+    
+    op.constraints('Transformation')
+    op.numberer('Plain')
+    op.system('BandGeneral')
+    op.test('NormDispIncr', 1.*10**-10, 50)
+    
+    op.algorithm('Newton')
+    
+    # Run analysis
+    numStep = 1000
+    dt = 1/numStep
+    op.integrator('LoadControl', dt)
+    
+    op.analysis('Static')
+    ok = op.analyze(numStep)
+    
+    if ok != 0:
+        raise ValueError('Gravity load analysis failed')
+    else:
+        print('Gravity load analysis completed')
+    
+    
+    
+    # ================= Cyclic Lateral Load =================
     # Define time series
-    op.timeSeries('Constant',1)
+    op.loadConst('-time', 0.0)
 
     # define loads
-    op.pattern('Plain', 1 , 1)
+    op.pattern('Plain', 2 , 1)
     op.load(ControlNode, dForce, 0., 0.)    
     
     # Define Analysis Options
+    op.wipeAnalysis()
     # create SOE
     op.system("BandGeneral")
     # create DOF number
@@ -504,6 +536,7 @@ def CyclicAnalysisDcL(config):
         # If the load protocol uses, then upate this term with 
         for ii in range(Ncycle):            
             op.integrator('DisplacementControl', ControlNode, ControlNodeDof, dx, 100, dx/1000, dx*10)
+            op.analysis("Static")
             while (op.nodeDisp(ControlNode, ControlNodeDof) < x):
                 ok = op.analyze(1)
                 nn+=1
