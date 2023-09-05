@@ -37,6 +37,8 @@ def save_fn(args, result_dir, config):
     if not os.path.exists(os.path.join(result_dir, "out")):
         os.makedirs(os.path.join(result_dir, "out"))
         
+    shutil.copy(f"config/{args.config}.py", os.path.join(result_dir, "config.txt"))
+        
     # Save args
     with open(os.path.join(result_dir, "args.json"), "w") as f:
         json.dump(vars(args), f, indent=4)
