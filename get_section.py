@@ -112,8 +112,8 @@ if __name__ ==  "__main__":
     config = {
         "units": "mm_N",
         "specimen": {
-            "name": "C307",
-            "with_constraint": True
+            "name": "C330",
+            "with_constraint": False
     }}
     
     from utils import dict2Namespace
