@@ -20,7 +20,7 @@ def getSections(config):
     op.geomTransf('PDelta', 1)
     
     #  beamIntegration('Lobatto', tag, secTag, N)
-    op.beamIntegration(config.element.integration, 1, 1, config.element.points)
+    op.beamIntegration(config.element.integration, 1, 1, config.element.nips)
     
     return fib_sec
     
@@ -43,10 +43,10 @@ def buildModel(config):
     op.fix(1,1,1,1)
     
     # define Element
-    #  element('forceBeamColumn', eleTag, *eleNodes, transfTag, integrationTag, '-iter', maxIter=10, tol=1e-12, '-mass', mass=0.0)
+    #  element('nonlinearBeamColumn', eleTag, *eleNodes, numIntgrPts, secTag, transfTag, '-iter', maxIter=10, tol=1e-12, '-mass', mass=0.0, '-integration', intType)
     for i in range(Nnode-1):
         tag = int(i + 1)
-        op.element(config.element.type, tag, *[tag, tag+1], 1, 1, '-iter', 50, 1e-10)
+        op.element(config.element.type, tag, *[tag, tag+1], config.element.nips, 1, 1, '-iter', 50, 1e-10, 'integration', config.element.integration)
     
     return fib_sec
 

@@ -61,9 +61,9 @@ config = {
     },
     "n_nodes": 4,
     "element": {
-        "type": "dispBeamColumn",
+        "type": "nonlinearBeamColumn",
+        "nips": 10, 
         "integration": "Lobatto",
-        "points": 4
     }
 }
 
