@@ -18,7 +18,7 @@ from utils import load_config, save_fn
 if __name__ == "__main__":
     # parser
     parser = argparse.ArgumentParser(prog='Cyclic Loading Analysis', description='Analyze the cyclic behaviour of the RC column.')
-    parser.add_argument('--config', type=str, default="C307_without_constraint", help='Configuration name.')
+    parser.add_argument('--config', type=str, default="C307_with_constraint", help='Configuration name.')
     parser.add_argument('--result_dir', type=str, default="./results", help='Path of the result directory.')
     args = parser.parse_args()
 

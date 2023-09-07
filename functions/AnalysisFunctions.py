@@ -559,7 +559,7 @@ def CyclicAnalysisDcL(config):
                     print('Ending analysis')
                     op.wipe()
                     return 
-            print("="*40 + str(x) + "="*40)
+            print(f"{x:3,.3f}".center(100, "="))
     print()
     print("# Analysis Complete #")
 

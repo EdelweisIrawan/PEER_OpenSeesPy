@@ -21,14 +21,17 @@ config = {
     "units": "mm_N",
     "specimen": {
         "name": "C307",
-        "materials": {
-            "Steel02": {                # Longitudinal Steel
-                "tag": 1,
-                "Fy": Fy,
-                "E0": E0,
-                "b": b
+        "materials": [
+            {
+                "Steel02": {                # Longitudinal Steel
+                    "tag": 1,
+                    "Fy": Fy,   
+                    "E0": E0,
+                    "b": b
+                    }
             },
-            "Concrete02": {             # Unconfined Concrete
+            {
+                "Concrete02": {             # Unconfined Concrete
                 "tag": 2,
                 "fpc": fpc,
                 "fpcu": fpcu,
@@ -37,8 +40,9 @@ config = {
                 "lam": lam,
                 "ft": ft,
                 "Ets": Ets
+                },
             }
-        },
+        ],
         "sections": [['section', 'Fiber', 1, '-GJ', 1000000.0], 
                     ['patch', 'rect', 2, 20, 1, 250.0, 375.0, -250.0, -375.0], 
                     ['layer', 'straight', 1, 2, 198.6, -205.0, -330.0, 205.0, -330.0], 

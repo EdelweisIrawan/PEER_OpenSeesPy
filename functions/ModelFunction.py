@@ -5,8 +5,9 @@ import numpy as np
 import importlib
 
 def getMaterials(materials):
-    for k, v in materials.items():
-        op.uniaxialMaterial(k, *v.values())
+    for m in materials:
+        material_type = list(m.keys())[0]
+        op.uniaxialMaterial(material_type, *m[material_type].values())
     
 
 def getSections(config):
@@ -18,9 +19,6 @@ def getSections(config):
     
     # Define transform and integration
     op.geomTransf('PDelta', 1)
-    
-    #  beamIntegration('Lobatto', tag, secTag, N)
-    op.beamIntegration(config.element.integration, 1, 1, config.element.nips)
     
     return fib_sec
     
