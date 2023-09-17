@@ -1,8 +1,24 @@
 import importlib
 
+mm = 1.
+cm = 10.*mm
+m = 1000.*mm
+
+mm2 = mm ** 2
+cm2 = cm ** 2
+m2 = m ** 2
+
+N = 1.
+kgf = 9.80665 * N
+kN = 1000.*N
+
+MPa = 1.
+Pa = MPa / 10**6
+GPa = 10**3*MPa
+kgfPercm2 = kgf/cm2
+
 def getFiberSection(config):
     # Define unit system
-    units = importlib.import_module(f"config.units.{config.units}", "*")
     
     
     # Define Sections    
@@ -13,11 +29,11 @@ def getFiberSection(config):
     NfibeY = 20
     nFibCover, nFibCore = 1, 18
     
-    h = 750*units.mm
-    w = 500*units.mm
+    h = 750*mm
+    w = 500*mm
     h0 = h/2.
     w0 = w/2.
-    cover = 24*units.mm
+    cover = 24*mm
     
     if config.specimen.with_constraint:
         fib_sec = [['section', 'Fiber', 1, '-GJ', 1.0e6],
@@ -33,43 +49,43 @@ def getFiberSection(config):
     
     # Define different sections
     if config.specimen.name == "C307":     
-        area = 1.986*units.cm2
+        area = 1.986*cm2
         n_list = [2, 2, 2, 2, 2]
         z_list = [-330., -130., 0., 130., 330.] 
         y = [-205., 205.] 
         
         for n, z in zip(n_list, z_list):
-            fib_sec.append(['layer', 'straight', 1, n, area, y[0]*units.mm, z*units.mm, y[1]*units.mm, z*units.mm])
+            fib_sec.append(['layer', 'straight', 1, n, area, y[0]*mm, z*mm, y[1]*mm, z*mm])
             
         n_list = [2, 2]
         z_list = [-330., 330.] 
         y = [-65., 65.] 
         
         for n, z in zip(n_list, z_list):
-            fib_sec.append(['layer', 'straight', 1, n, area, y[0]*units.mm, z*units.mm, y[1]*units.mm, z*units.mm])
+            fib_sec.append(['layer', 'straight', 1, n, area, y[0]*mm, z*mm, y[1]*mm, z*mm])
         
     
     # Define different sections
     elif config.specimen.name == "C315" or config.specimen.name == "C615" or config.specimen.name == "C1015":
-        area = 3.871*units.cm2
+        area = 3.871*cm2
         n_list = [2, 2, 2, 2, 2]
         z_list = [-330., -130., 0., 130., 330.] 
         y = [-205., 205.] 
         
         for n, z in zip(n_list, z_list):
-            fib_sec.append(['layer', 'straight', 1, n, area, y[0]*units.mm, z*units.mm, y[1]*units.mm, z*units.mm])
+            fib_sec.append(['layer', 'straight', 1, n, area, y[0]*mm, z*mm, y[1]*mm, z*mm])
             
         n_list = [2, 2]
         z_list = [-330., 330.] 
         y = [-65., 65.] 
         
         for n, z in zip(n_list, z_list):
-            fib_sec.append(['layer', 'straight', 1, n, area, y[0]*units.mm, z*units.mm, y[1]*units.mm, z*units.mm])
+            fib_sec.append(['layer', 'straight', 1, n, area, y[0]*mm, z*mm, y[1]*mm, z*mm])
             
     # Define different sections
     elif config.specimen.name == "C330": 
-        area = 3.871*units.cm2
-        diameter = 22.22*units.mm
+        area = 3.871*cm2
+        diameter = 22.22*mm
         delta = diameter / (2**0.5)
         n_list = [2, 2, 2, 2, 2]
         z_list = [-330., -130., 0., 130., 330.] 
@@ -77,16 +93,16 @@ def getFiberSection(config):
         
         # outer hoop
         for n, z in zip(n_list, z_list):
-            fib_sec.append(['layer', 'straight', 1, n, area, y[0]*units.mm, z*units.mm, y[1]*units.mm, z*units.mm])
+            fib_sec.append(['layer', 'straight', 1, n, area, y[0]*mm, z*mm, y[1]*mm, z*mm])
             
         # inner hoop
         for i, (n, z) in enumerate(zip(n_list, z_list)):
             if i == 0:
-                fib_sec.append(['layer', 'straight', 1, n, area, (y[0]+delta)*units.mm, (z+delta)*units.mm, (y[1]-delta)*units.mm, (z+delta)*units.mm])
+                fib_sec.append(['layer', 'straight', 1, n, area, (y[0]+delta)*mm, (z+delta)*mm, (y[1]-delta)*mm, (z+delta)*mm])
             elif i == 4:
-                fib_sec.append(['layer', 'straight', 1, n, area, (y[0]+delta)*units.mm, (z-delta)*units.mm, (y[1]-delta)*units.mm, (z-delta)*units.mm])
+                fib_sec.append(['layer', 'straight', 1, n, area, (y[0]+delta)*mm, (z-delta)*mm, (y[1]-delta)*mm, (z-delta)*mm])
             else:
-                fib_sec.append(['layer', 'straight', 1, n, area, (y[0]+diameter)*units.mm, (z)*units.mm, (y[1]-diameter)*units.mm, (z)*units.mm])    
+                fib_sec.append(['layer', 'straight', 1, n, area, (y[0]+diameter)*mm, (z)*mm, (y[1]-diameter)*mm, (z)*mm])    
             
         n_list = [2, 2]
         z_list = [-330., 330.] 
@@ -94,14 +110,14 @@ def getFiberSection(config):
         
         # outer hoop
         for n, z in zip(n_list, z_list):
-            fib_sec.append(['layer', 'straight', 1, n, area, y[0]*units.mm, z*units.mm, y[1]*units.mm, z*units.mm])
+            fib_sec.append(['layer', 'straight', 1, n, area, y[0]*mm, z*mm, y[1]*mm, z*mm])
         
         # inner hoop
         for i, (n, z) in enumerate(zip(n_list, z_list)):
             if i == 0:
-                fib_sec.append(['layer', 'straight', 1, n, area, (y[0])*units.mm, (z+diameter)*units.mm, (y[1])*units.mm, (z+diameter)*units.mm])
+                fib_sec.append(['layer', 'straight', 1, n, area, (y[0])*mm, (z+diameter)*mm, (y[1])*mm, (z+diameter)*mm])
             else:
-                fib_sec.append(['layer', 'straight', 1, n, area, (y[0])*units.mm, (z-diameter)*units.mm, (y[1])*units.mm, (z-diameter)*units.mm])
+                fib_sec.append(['layer', 'straight', 1, n, area, (y[0])*mm, (z-diameter)*mm, (y[1])*mm, (z-diameter)*mm])
         
     else:
         raise NameError(f"Specimen {config.specimen.name} is not defined")
@@ -110,10 +126,9 @@ def getFiberSection(config):
 
 if __name__ ==  "__main__":
     config = {
-        "units": "mm_N",
         "specimen": {
-            "name": "C330",
-            "with_constraint": False
+            "name": "C307",
+            "with_constraint": True
     }}
     
     from utils import dict2Namespace
