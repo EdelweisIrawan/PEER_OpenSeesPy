@@ -127,7 +127,7 @@ def getFiberSection(config):
 if __name__ ==  "__main__":
     config = {
         "specimen": {
-            "name": "C307",
+            "name": "C330",
             "with_constraint": True
     }}
     
