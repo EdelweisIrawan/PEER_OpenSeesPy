@@ -27,6 +27,7 @@ def protocolProfile(protocol, cycle, length, incr=0.1):
         for i in range(c):
             dispPeakHist = np.append(dispPeakHist, np.array([l, -l])/100*length)
 
+    dispPeakHist = np.append(dispPeakHist, np.array([0.0]))
     print("The displacement history: \n", dispPeakHist)
     dispIncHist = dispProfile(dispPeakHist, incr)
         
