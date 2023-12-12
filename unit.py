@@ -8,4 +8,5 @@ kgf = 9.80665 * N
 kN  = 1000.0* N
 
 MPa = N / mm**2
+kgf_cm2 = kgf / cm**2
 

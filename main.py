@@ -4,10 +4,20 @@ import opsvis as osv
 import pandas as pd
 from datetime import datetime
 
+from element import defineNodes
+from material import defineConcrete, defineSteel
+from section import defineSection
+
 from unit import *
 from utils import list2Namespace
 
 eleType = 1 # force-based = 1; displacement-based = 2
+if eleType == 1:
+    noEle = 1
+    nIPs = 5
+else:
+    noEle = 4
+    nIPs = 3
 
 
 if __name__ == '__main__':
@@ -27,11 +37,14 @@ if __name__ == '__main__':
         os.makedirs(result_dir)
 
     # Define the nodes 
-    
+    defineNodes(config, noEle)
     
     # Define the materials
+    defineConcrete(config)
+    defineSteel(config)
     
     # Define the sections
+    defineSection(config)
     
     # Define the elements
     
