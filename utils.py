@@ -37,16 +37,17 @@ def load_config(path):
     config = importlib.import_module(f'config.{path}').config
     return dict2Namespace(config)
 
-max_depth = 0
-
 def dict2Namespace(d):
-    global max_depth 
-    max_depth += 1
-    if max_depth < 2:
-        for k, v in d.items():
-            if isinstance(v, dict):
-                d[k] = dict2Namespace(v)
+    for k, v in d.items():
+        if isinstance(v, dict):
+            d[k] = dict2Namespace(v)
     return argparse.Namespace(**d)
+
+def list2Namespace(l):
+    new = []
+    for i in l:
+        new.append(dict2Namespace(i))
+    return new
 
 def Namespace2dict(n):
     for k in n.__dict__:
