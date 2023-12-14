@@ -8,6 +8,13 @@ import argparse
 from argparse import Namespace
 import numpy as np
 
+def dispProfileWithHist(displacementHist, incr=0.1):
+    peakHist = np.array([0.0])
+    peak = np.diff(np.sign(np.diff(displacementHist))).nonzero()[0] + 1    
+    peakHist = np.append(peakHist, displacementHist[peak])
+    peakHist = np.append(peakHist, np.array([0.0]))
+    return dispProfile(peakHist, incr)
+
 def dispProfile(dispPeakHist, incr=0.1):
     dispIncHist = np.array([])
     for i in range(dispPeakHist.shape[0]-1):
@@ -18,7 +25,8 @@ def dispProfile(dispPeakHist, incr=0.1):
         
         IncrHist = np.arange(dispPeakHist[i], dispPeakHist[i+1], incrModified)
         dispIncHist = np.append(dispIncHist, IncrHist)
-        
+    
+    dispIncHist = np.append(dispIncHist, np.array([0.0]))
     return dispIncHist
 
 def protocolProfile(protocol, cycle, length, incr=0.1):
