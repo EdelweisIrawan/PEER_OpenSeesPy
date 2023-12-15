@@ -12689,7 +12689,7 @@
         "geometry": {
             "width": 870.0,
             "depth": 600.0,
-            "lMeasured": 2500.0,
+            "lMeasured": 2800.0,
             "configuration": "Cantilever"
         },
         "loading": {
@@ -12708,7 +12708,7 @@
                 "numberIntermediateBars": 3.0
             },
             "parallelToLoad": {
-                "clearCover": 24.0,
+                "clearCover": 30.0,
                 "numberIntermediateBars": 6.0
             }
         },

@@ -15,10 +15,13 @@ from utils import list2Namespace, dispProfileWithHist
 
 from visualize import draw_loop
 
-eleType = 2 # force-based = 1; displacement-based = 2
+args = {
+    "eleType": 1, # force-based = 1; displacement-based = 2
+    "bond_slip": True
+}
 nDim = 2
 nDof = 3
-if eleType == 1:
+if args["eleType"] == 1:
     noEle = 1
     numIntPts = 5
 else:
@@ -34,7 +37,7 @@ if __name__ == '__main__':
     config = json.load(open(os.path.join(root, 'rectangle.json'), 'r'))
     config = list2Namespace(config)
     
-    config = config[-6]
+    config = config[-1]
     
     # Define the model
     op.wipe()
@@ -44,9 +47,13 @@ if __name__ == '__main__':
     result_dir = os.path.join(f"results/ID_{config.id}", datetime.now().strftime("%Y-%m-%d_%H-%M-%S"))
     if not os.path.exists(result_dir):
         os.makedirs(result_dir)
+        
+    # Save args
+    with open(os.path.join(result_dir, "args.json"), 'w') as f:
+        json.dump(args, f, indent=2)
 
     # Define the nodes and elements
-    eleTag, nodeTags = defineNodes(config, noEle, nDim)
+    eleTag, nodeTags = defineNodes(config, noEle, nDim, slip=args["bond_slip"])
     
 
     
@@ -74,7 +81,7 @@ if __name__ == '__main__':
     
     
     # Deinfe Element and integration
-    defineElements(noEle, eleType, eleTag, nodeTags, numIntPts)
+    defineElements(config, noEle, args["eleType"], eleTag, nodeTags, numIntPts, slip=args["bond_slip"])
     
     # Draw
     osv.plot_model(fig_wi_he=(5, 15))
