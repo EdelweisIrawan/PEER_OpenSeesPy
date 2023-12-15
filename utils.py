@@ -1,10 +1,6 @@
-import os
-import shutil
-import copy
-import json
-import importlib
+import importlib, glob, json, os
 import argparse
-
+import pandas as pd
 from argparse import Namespace
 import numpy as np
 
@@ -58,8 +54,22 @@ def list2Namespace(l):
     return new
 
 def Namespace2dict(n):
-    for k in n.__dict__:
-        if n.__dict__[k] is not None and isinstance(n.__dict__[k], Namespace):
-            n.__dict__[k] = Namespace2dict(n.__dict__[k])
+    new = Namespace(**vars(n))
+    for k in new.__dict__:
+        if new.__dict__[k] is not None and isinstance(new.__dict__[k], Namespace):
+            new.__dict__[k] = Namespace2dict(new.__dict__[k])
             
-    return vars(n)
+    return vars(new)
+
+
+def read_loop_withGT(result_dir):
+    args = json.load(open(f'{result_dir}/args.json', 'r'))
+    idx = args["config"]["id"]
+    test_data = pd.read_csv(os.path.join("Peer", "csv", f"{idx}.csv"))
+    test_disp = test_data["Displacement(mm)"].values
+    test_shear = test_data["Force(kN)"].values
+    L = args["config"]["geometry"]["lMeasured"]
+    
+    disp = pd.read_csv(f'{result_dir}/DispDOF1_c1.out', sep=" ", names=["Time", "x", "y", "z"])
+    reac = pd.read_csv(f'{result_dir}/ReacDOF1_c1.out', sep=" ", names=["Time", "x", "y", "z"])
+    return disp["x"], reac["x"], test_disp, test_shear, L

@@ -11,13 +11,17 @@ from material import defineConcrete, defineSteel
 from section import defineSection, defineShearSection
 
 from unit import *
-from utils import list2Namespace, dispProfileWithHist
+from utils import list2Namespace, dispProfileWithHist, Namespace2dict
 
 from visualize import draw_loop
 
 args = {
     "eleType": 1, # force-based = 1; displacement-based = 2
-    "bond_slip": True
+    "bond_slip": False,
+    "b": 0.025, 
+    "cR0": 10.0,
+    "cR1": 0.95,
+    "cR2": 0.15,
 }
 nDim = 2
 nDof = 3
@@ -37,7 +41,7 @@ if __name__ == '__main__':
     config = json.load(open(os.path.join(root, 'rectangle.json'), 'r'))
     config = list2Namespace(config)
     
-    config = config[-1]
+    config = config[-4]
     
     # Define the model
     op.wipe()
@@ -47,10 +51,6 @@ if __name__ == '__main__':
     result_dir = os.path.join(f"results/ID_{config.id}", datetime.now().strftime("%Y-%m-%d_%H-%M-%S"))
     if not os.path.exists(result_dir):
         os.makedirs(result_dir)
-        
-    # Save args
-    with open(os.path.join(result_dir, "args.json"), 'w') as f:
-        json.dump(args, f, indent=2)
 
     # Define the nodes and elements
     eleTag, nodeTags = defineNodes(config, noEle, nDim, slip=args["bond_slip"])
@@ -63,11 +63,16 @@ if __name__ == '__main__':
     
     # Define the materials
     defineConcrete(config)
-    defineSteel(config)
-    
+    defineSteel(config, args) 
+
     # Define the sections
     fibSec = defineSection(config)
     osv.fib_sec_list_to_cmds(fibSec)
+    
+    # Save args
+    args["config"] = Namespace2dict(config)
+    with open(os.path.join(result_dir, "args.json"), 'w') as f:
+        json.dump(args, f, indent=2)
     
     # Define shear force-deformation relationship   
     defineShearSection(config) 
