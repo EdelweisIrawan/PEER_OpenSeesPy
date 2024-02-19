@@ -53,6 +53,13 @@ def list2Namespace(l):
         new.append(dict2Namespace(i))
     return new
 
+def listNamespace2dict(l):
+    l = list2Namespace(l)
+    new = {}
+    for i in l:
+        new[i.id] = i
+    return new
+
 def Namespace2dict(n):
     new = Namespace(**vars(n))
     for k in new.__dict__:

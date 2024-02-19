@@ -12397,7 +12397,7 @@
         "failureType": "Flexure"
     },
     {
-        "id": "C307",
+        "id": "R307",
         "materialProperties": {
             "concreteStrength": 31.1,
             "confinedConcrete": {
@@ -12456,7 +12456,7 @@
         "failureType": "Flexure"
     },
     {
-        "id": "C315",
+        "id": "R315",
         "materialProperties": {
             "concreteStrength": 31.1,
             "transverseSteel": {
@@ -12505,7 +12505,7 @@
         "failureType": "Flexure"
     },
     {
-        "id": "C330",
+        "id": "R330",
         "materialProperties": {
             "concreteStrength": 31.1,
             "confinedConcrete": {
@@ -12564,7 +12564,7 @@
         "failureType": "Flexure"
     },
     {
-        "id": "C615",
+        "id": "R615",
         "materialProperties": {
             "concreteStrength": 31.1,
             "transverseSteel": {
@@ -12613,7 +12613,7 @@
         "failureType": "Flexure"
     },
     {
-        "id": "C1015",
+        "id": "R1015",
         "materialProperties": {
             "concreteStrength": 31.1,
             "transverseSteel": {

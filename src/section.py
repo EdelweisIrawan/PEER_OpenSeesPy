@@ -2,16 +2,27 @@ import openseespy.opensees as op
 import numpy as np
 
 
-def defineSection(config):
-    width = config.geometry.width
-    depth = config.geometry.depth
-    numberOfBars = config.longitudinalReinforcement.numberOfBars
-    cornerDiameter = config.longitudinalReinforcement.diameter
-    intermediateDiameter = config.longitudinalReinforcement.diameterIntermediate
-    n_parallel = config.longitudinalReinforcement.parallelToLoad.numberIntermediateBars + 2
-    n_perdendicular = config.longitudinalReinforcement.perpendicularToLoad.numberIntermediateBars + 2
-    cover_parallel = config.longitudinalReinforcement.parallelToLoad.clearCover
-    cover_perpendicular = config.longitudinalReinforcement.perpendicularToLoad.clearCover
+def defineSection(config, transposed=False):
+    if transposed:
+        width = config.geometry.depth
+        depth = config.geometry.width
+        numberOfBars = config.longitudinalReinforcement.numberOfBars
+        cornerDiameter = config.longitudinalReinforcement.diameter
+        intermediateDiameter = config.longitudinalReinforcement.diameterIntermediate
+        n_parallel = config.longitudinalReinforcement.perpendicularToLoad.numberIntermediateBars + 2
+        n_perdendicular = config.longitudinalReinforcement.parallelToLoad.numberIntermediateBars + 2
+        cover_parallel = config.longitudinalReinforcement.perpendicularToLoad.clearCover
+        cover_perpendicular = config.longitudinalReinforcement.parallelToLoad.clearCover
+    else:
+        width = config.geometry.width
+        depth = config.geometry.depth
+        numberOfBars = config.longitudinalReinforcement.numberOfBars
+        cornerDiameter = config.longitudinalReinforcement.diameter
+        intermediateDiameter = config.longitudinalReinforcement.diameterIntermediate
+        n_parallel = config.longitudinalReinforcement.parallelToLoad.numberIntermediateBars + 2
+        n_perdendicular = config.longitudinalReinforcement.perpendicularToLoad.numberIntermediateBars + 2
+        cover_parallel = config.longitudinalReinforcement.parallelToLoad.clearCover
+        cover_perpendicular = config.longitudinalReinforcement.perpendicularToLoad.clearCover
     
     hoopDiameter = config.transverseReinforcement.diameter
     

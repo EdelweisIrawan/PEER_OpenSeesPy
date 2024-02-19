@@ -1,7 +1,7 @@
 import openseespy.opensees as op
 import numpy as np
 import math
-from unit import *
+from src.unit import *
 
 
 def defineNodes(config, noEle, nDim, slip=False):

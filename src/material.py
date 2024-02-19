@@ -1,7 +1,7 @@
 import openseespy.opensees as op
 import math
 
-from unit import *
+from src.unit import *
 
 def getConcreteEc(fc):
     return 15000.*0.8*math.sqrt(fc*100./9.8)*kgf_cm2
@@ -33,9 +33,9 @@ def defineSteel(config, args):
     
     # uniaxialMaterial('Steel02', matTag, Fy, E0, b, *params, a1=a2*Fy/E0, a2=1.0, a3=a4*Fy/E0, a4=1.0, sigInit=0.0)
     # uniaxialMaterial('MinMax', matTag, otherTag, '-min', minStrain=1e-16, '-max', maxStrain=1e16)
-    op.uniaxialMaterial('Steel02', 6, corner_fy, Es, args["b"], args["cR0"], args["cR1"], args["cR2"])
+    op.uniaxialMaterial('Steel02', 6, corner_fy, Es, args.b, args.cR0, args.cR1, args.cR2)
     op.uniaxialMaterial('MinMax', 3, 6, "-min", -0.15, "-max", 0.15)
-    op.uniaxialMaterial('Steel02', 7, intermediate_fy, Es, args["b"], args["cR0"], args["cR1"], args["cR2"])
+    op.uniaxialMaterial('Steel02', 7, intermediate_fy, Es, args.b, args.cR0, args.cR1, args.cR2)
     op.uniaxialMaterial('MinMax', 4, 7, "-min", -0.15, "-max", 0.15)
     
     
