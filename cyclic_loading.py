@@ -26,7 +26,7 @@ def run_cyclic_loading_anaylsis(args, config):
     op.geomTransf('Corotational', geomTransfTag)
     
     # Define the materials
-    defineConcrete(config)
+    defineConcrete(config, args)
     defineSteel(config, args) 
 
     # Define the sections

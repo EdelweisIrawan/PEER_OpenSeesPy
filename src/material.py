@@ -6,7 +6,7 @@ from src.unit import *
 def getConcreteEc(fc):
     return 15000.*0.8*math.sqrt(fc*100./9.8)*kgf_cm2
 
-def defineConcrete(config):
+def defineConcrete(config, args):
     confinedConcrete = config.materialProperties.confinedConcrete
     
     fc = config.materialProperties.concreteStrength
