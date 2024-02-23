@@ -139,7 +139,7 @@ def visualize_section_and_component(args, result_dir, config):
     op.geomTransf('Corotational', geomTransfTag)
     
     # Define the materials
-    defineConcrete(config)
+    defineConcrete(config, args)
     defineSteel(config, args) 
 
     # Define the sections

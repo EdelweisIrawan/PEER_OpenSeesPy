@@ -12459,6 +12459,12 @@
         "id": "R315",
         "materialProperties": {
             "concreteStrength": 31.1,
+            "confinedConcrete": {
+                "fcc": 40.68723419,
+                "epscc": 0.005082712,
+                "fcu": 23.74451695,
+                "epscu": 0.024499469
+            },
             "transverseSteel": {
                 "yieldStress": 451.0,
                 "strength": 709.0
@@ -12482,6 +12488,10 @@
         },
         "loading": {
             "axialLoad": 1029.0
+        },
+        "shear":{
+            "nominal": 1155233.43,
+            "tangent": 2455024145
         },
         "longitudinalReinforcement": {
             "diameter": 22.23,
@@ -12567,6 +12577,12 @@
         "id": "R615",
         "materialProperties": {
             "concreteStrength": 31.1,
+            "confinedConcrete": {
+                "fcc": 40.68723419,
+                "epscc": 0.005082712,
+                "fcu": 23.74451695,
+                "epscu": 0.024499469
+            },
             "transverseSteel": {
                 "yieldStress": 451.0,
                 "strength": 709.0
@@ -12590,6 +12606,10 @@
         },
         "loading": {
             "axialLoad": 1029.0
+        },
+        "shear":{
+            "nominal": 1155233.43,
+            "tangent": 2455024145
         },
         "longitudinalReinforcement": {
             "diameter": 22.23,
@@ -12616,6 +12636,12 @@
         "id": "R1015",
         "materialProperties": {
             "concreteStrength": 31.1,
+            "confinedConcrete": {
+                "fcc": 40.68723419,
+                "epscc": 0.005082712,
+                "fcu": 23.74451695,
+                "epscu": 0.024499469
+            },
             "transverseSteel": {
                 "yieldStress": 451.0,
                 "strength": 709.0
@@ -12639,6 +12665,10 @@
         },
         "loading": {
             "axialLoad": 1029.0
+        },
+        "shear":{
+            "nominal": 1155233.43,
+            "tangent": 2455024145
         },
         "longitudinalReinforcement": {
             "diameter": 22.23,

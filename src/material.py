@@ -6,17 +6,15 @@ from src.unit import *
 def getConcreteEc(fc):
     return 15000.*0.8*math.sqrt(fc*100./9.8)*kgf_cm2
 
-def defineConcrete(config, args):
-    confinedConcrete = config.materialProperties.confinedConcrete
-    
-    fc = config.materialProperties.concreteStrength
+def defineConcrete(config, args):   
+    fc = args.fc
     eps0 = 0.002
     epss = 0.005
     
-    fcc = confinedConcrete.fcc
-    epscc = confinedConcrete.epscc
-    fcu = confinedConcrete.fcu
-    epscu = confinedConcrete.epscu
+    fcc = args.fcc
+    epscc = args.epscc
+    fcu = args.fcu
+    epscu = args.epscu
     
     # uniaxialMaterial('Concrete02', matTag, fpc, epsc0, fpcu, epsU, lambda, ft, Ets)
     op.uniaxialMaterial('Concrete02', 1, fcc, epscc, fcu, epscu, 0.1, -0.04*fcc, 0.04*fcc/(2*fcc/getConcreteEc(fc)))
@@ -25,11 +23,8 @@ def defineConcrete(config, args):
 
 def defineSteel(config, args):
     Es = 210000 * MPa
-    corner = config.materialProperties.longitudinalSteel.corner
-    corner_fy = corner.yieldStress
-    
-    intermediate = config.materialProperties.longitudinalSteel.intermediate
-    intermediate_fy = intermediate.yieldStress
+    corner_fy = args.corner_fy
+    intermediate_fy = args.intermediate_fy
     
     # uniaxialMaterial('Steel02', matTag, Fy, E0, b, *params, a1=a2*Fy/E0, a2=1.0, a3=a4*Fy/E0, a4=1.0, sigInit=0.0)
     # uniaxialMaterial('MinMax', matTag, otherTag, '-min', minStrain=1e-16, '-max', maxStrain=1e16)
