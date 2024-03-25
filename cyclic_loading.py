@@ -11,15 +11,16 @@ from src.material import defineConcrete, defineSteel
 from src.section import defineSection, defineShearSection
 
 from src.unit import *
+from src.utils import dispProfileWithHist
 
 
-def run_cyclic_loading_anaylsis(args, config):
+def run_cyclic_loading_anaylsis(args, config):        
     # Define the model
     op.wipe()
     op.model('basic', '-ndm', args.nDim, '-ndf', args.nDof)
 
     # Define the nodes and elements
-    eleTag, nodeTags = defineNodes(config, args.noEle, args.nDim, slip=args.bond_slip)
+    eleTag, nodeTags = defineNodes(config, args.noEle, args.nDim)
     
     # Transformation
     geomTransfTag = 1
@@ -37,7 +38,7 @@ def run_cyclic_loading_anaylsis(args, config):
     defineShearSection(config) 
     
     # Deinfe Element and integration
-    defineElements(config, args.noEle, args.eleType, eleTag, nodeTags, args.numIntPts, slip=args.bond_slip)
+    defineElements(config, args.noEle, args.eleType, eleTag, nodeTags, args.numIntPts)
     
     # Define the boundary conditions
     op.fix(nodeTags[0], 1, 1, 1)
@@ -132,7 +133,7 @@ def visualize_section_and_component(args, result_dir, config):
     op.model('basic', '-ndm', args.nDim, '-ndf', args.nDof)
 
     # Define the nodes and elements
-    eleTag, nodeTags = defineNodes(config, args.noEle, args.nDim, slip=args.bond_slip)
+    eleTag, nodeTags = defineNodes(config, args.noEle, args.nDim)
     
     # Transformation
     geomTransfTag = 1
@@ -158,7 +159,7 @@ def visualize_section_and_component(args, result_dir, config):
     
     
     # Deinfe Element and integration
-    defineElements(config, args.noEle, args.eleType, eleTag, nodeTags, args.numIntPts, slip=args.bond_slip)
+    defineElements(config, args.noEle, args.eleType, eleTag, nodeTags, args.numIntPts)
     
     # Draw
     osv.plot_model(fig_wi_he=(5, 15))

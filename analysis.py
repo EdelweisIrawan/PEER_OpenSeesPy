@@ -1,4 +1,4 @@
-import os, json, pygad
+import os, json
 import matplotlib.pyplot as plt
 import numpy as np
 from datetime import datetime
@@ -13,7 +13,7 @@ from cyclic_loading import run_cyclic_loading_anaylsis, visualize_section_and_co
 # root 
 root = "Peer"
 # id
-idx = "COC"
+idx = "R1015"
 
 # Read specimen configuration
 config = json.load(open(os.path.join(root, 'rectangle.json'), 'r'))
@@ -24,7 +24,6 @@ config = config[idx]
 # args
 args = {
     "eleType": 1, # force-based = 1; displacement-based = 2
-    "bond_slip": False,
     
     # Concrete model parameters
     "fc": config.materialProperties.concreteStrength,
@@ -37,15 +36,15 @@ args = {
     "corner_fy": config.materialProperties.longitudinalSteel.corner.yieldStress,
     "intermediate_fy": config.materialProperties.longitudinalSteel.intermediate.yieldStress,
     "b": 0.025, 
-    "cR0": 10.0,
-    "cR1": 0.95,
+    "cR0": 18.0,
+    "cR1": 0.925,
     "cR2": 0.15,
     
     # Model setting
     "nDim": 2,
     "nDof": 3,
-    "noEle": 1, # Displacement-based element: 1; Force-based element: 4
-    "numIntPts": 5, # Displacement-based element: 5; Force-based element: 3
+    "noEle": 4, # Displacement-based element: 1; Force-based element: 4
+    "numIntPts": 3, # Displacement-based element: 5; Force-based element: 3
     
 }
 
