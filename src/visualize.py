@@ -8,7 +8,7 @@ def draw_loop(config, root, result_dir):
     test_data = pd.read_csv(os.path.join(root, "csv", f"{config.id}.csv"))
     test_disp = test_data["Displacement(mm)"].values
     test_shear = test_data["Force(kN)"].values
-    L = config.geometry.lMeasured
+    L = config.lMeasured
     
     
     simulated_disp = pd.read_table(f"{result_dir}/DispDOF1_c1.out", sep=" ", names=["Time", "x", "y", "z"])

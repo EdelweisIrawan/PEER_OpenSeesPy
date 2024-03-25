@@ -13,7 +13,6 @@ from src.section import defineSection, defineShearSection
 from src.unit import *
 from src.utils import dispProfileWithHist
 
-
 def run_cyclic_loading_anaylsis(args, config):        
     # Define the model
     op.wipe()
@@ -48,10 +47,10 @@ def run_cyclic_loading_anaylsis(args, config):
     patternTag = 1
     op.timeSeries('Linear', tsTag)
     op.pattern('Plain', patternTag, tsTag)
-    op.load(nodeTags[-1], 0.0, -config.loading.axialLoad*1000.0, 0.0)
+    op.load(nodeTags[-1], 0.0, -config.axialLoad*1000.0, 0.0)
 
     op.constraints('Plain')
-    op.numberer('RCM')
+    op.numberer('Plain')
     op.system('BandGeneral')
     op.test('NormDispIncr', 1.0e-5, 10)
 
@@ -91,7 +90,7 @@ def run_cyclic_loading_anaylsis(args, config):
     # Loading profile
     dofLatLoad = 1
     test_data = pd.read_csv(os.path.join("Peer", "csv", f"{config.id}.csv"))
-    dispIncrProfile = test_data['Displacement(mm)'].values
+    dispIncrProfile = test_data['Displacement(mm)']
     
     
     # list of displacement and reaction
@@ -102,10 +101,12 @@ def run_cyclic_loading_anaylsis(args, config):
     # Run the cyclic load analysis
     for i in tqdm(range(dispIncrProfile.shape[0]), desc="Cyclic Lateral Load Analysis"):
         d1 = dispIncrProfile[i]
-        dt = d1 - d0
+        du = d1 - d0
+        numberSteps = 10
+        dt = du / numberSteps
         op.integrator('DisplacementControl', nodeTags[-1], dofLatLoad, dt)
         op.analysis('Static')
-        status = op.analyze(1)
+        status = op.analyze(numberSteps)
         disp_hist.append(op.nodeDisp(nodeTags[-1], 1))
         reac_hist.append(-op.nodeReaction(nodeTags[0], 1)/1000.)
         if status < 0:

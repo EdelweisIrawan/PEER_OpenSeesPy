@@ -13,7 +13,7 @@ def defineNodes(config, noEle, nDim):
 
     for i in range(numNodes):
         nCoords[i, 0] = 0.0
-        nCoords[i, 1] = i * config.geometry.lMeasured / noEle
+        nCoords[i, 1] = i * config.lMeasured / noEle
         nodeTags.append(i + 1)
         
     for i in range(noEle):
