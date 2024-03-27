@@ -117,16 +117,13 @@ def run_cyclic_loading_anaylsis(args, config):
     disp_gt = test_data["Displacement(mm)"].values
     reac_gt = test_data["Force(kN)"].values
 
-    if status == 0:
-        print("Cyclic Lateral Load Analysis Successful!!")
-    else:
-        print(f"Cyclic Lateral Load Analysis Failed at Step {i}!!")
+    if status != 0:
         disp_hist = np.zeros_like(disp_gt)
         reac_hist = np.zeros_like(reac_gt)
         
     
     
-    return disp_hist, reac_hist, disp_gt, reac_gt
+    return disp_hist, reac_hist, disp_gt, reac_gt, status
 
 def visualize_section_and_component(args, result_dir, config):
     # Define the model
