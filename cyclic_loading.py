@@ -96,24 +96,33 @@ def run_cyclic_loading_anaylsis(args, config):
     # list of displacement and reaction
     disp_hist = []
     reac_hist = []
+    time_hist = []
     
     d0  = 0.0
     # Run the cyclic load analysis
     for i in tqdm(range(dispIncrProfile.shape[0]), desc="Cyclic Lateral Load Analysis"):
         d1 = dispIncrProfile[i]
         du = d1 - d0
-        numberSteps = 10
+        numberSteps = 1
         dt = du / numberSteps
         op.integrator('DisplacementControl', nodeTags[-1], dofLatLoad, dt)
         op.analysis('Static')
         status = op.analyze(numberSteps)
         disp_hist.append(op.nodeDisp(nodeTags[-1], 1))
         reac_hist.append(-op.nodeReaction(nodeTags[0], 1)/1000.)
+        time_hist.append(op.getTime())
         if status < 0:
             break
         else:
             d0 = d1
 
+    # Save the simulation results into csv
+    if len(disp_hist) == len(dispIncrProfile):
+        df = pd.DataFrame({"Time(s)":time_hist, "Displacement(mm)": disp_hist, "Force(kN)": reac_hist})
+        df.to_csv(f"./csv/{config.id}.csv", index=False)
+    else:
+        print("Simulation Failed!!")
+    
     disp_gt = test_data["Displacement(mm)"].values
     reac_gt = test_data["Force(kN)"].values
 
