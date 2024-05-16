@@ -20,13 +20,14 @@ if __name__ == '__main__':
 
     # Read specimen configuration
     label = pd.read_csv("./Peer/rectangular_w_mander.csv")
-    progress = pd.read_excel("./Progress.xlsx")
+    
+    valid_id = [i.split(".")[0] for i in os.listdir("./mander/label")]
 
     
     if os.path.exists("./error.log"):
         os.remove("./error.log")
 
-    for idx in progress[progress["Finished"]==True]["Specimen"].values:
+    for idx in sorted(valid_id):
         print("==========================================================================================")
         print(f"Start Cyclic Lateral Load Analysis for Specimen {idx}...")
         try:

@@ -18,7 +18,7 @@ if __name__ == '__main__':
     # root 
     root = "Peer"
     
-    idx = "CTR1"
+    idx = "073"
 
     # Read specimen configuration
     label = pd.read_csv("./Peer/rectangular_w_mander.csv")
@@ -55,9 +55,9 @@ if __name__ == '__main__':
             "corner_fy": config.longitudinal_corner_yield,
             "intermediate_fy": config.longitudinal_intermediate_yield,
             "b": 0.025, 
-            "cR0": 18.0,
+            "cR0": 12.0,
             "cR1": 0.925,
-            "cR2": 0.15,
+            "cR2": 0.10,
             
             # Model setting
             "nDim": 2,
@@ -99,5 +99,8 @@ if __name__ == '__main__':
         
         # Plot the results
         draw_loop(config, root, result_dir)
-    except:
-        pass
+    except Exception as e:
+        print(f"Cyclic Lateral Load Analysis for Specimen {idx} Failed!!")
+        print(f"Error: {e}")
+
+    
