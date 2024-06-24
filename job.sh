@@ -1,11 +1,11 @@
 #!/bin/bash
-#PBS -l select=1:ncpus=4:gpu_id=7
+#PBS -l select=1:ncpus=4:gpu_id=4
 #PBS -l place=shared
 #PBS -o out.out				
 #PBS -e err.out		
 #PBS -N opensees
 
-cd ~/OpenSees 				
+cd ~/Opensee 				
 
 source ~/.bashrc			
 conda activate opensees	

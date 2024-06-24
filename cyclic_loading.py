@@ -13,6 +13,10 @@ from src.section import defineSection, defineShearSection
 from src.unit import *
 from src.utils import dispProfileWithHist
 
+# Import patches and lines from matplotlib
+from matplotlib.patches import Rectangle
+from matplotlib.lines import Line2D
+
 def run_cyclic_loading_anaylsis(args, config):        
     # Define the model
     op.wipe()
@@ -158,11 +162,21 @@ def visualize_section_and_component(args, result_dir, config):
     defineShearSection(config) 
     
     # Draw
+    # plt.style.use('dark_background')
     matcolor = ['lightgrey', 'gold', 'r', "w"]
     osv.plot_fiber_section(fibSec, matcolor=matcolor)
+    # Draw the lines and rectangle for legend
+    legend_elements = [Rectangle((0, 0), 1, 1, color="lightgrey", label='Confined Concrete'), 
+                        Rectangle((0, 0), 1, 1, color="gold", label='Unconfined Concrete'), 
+                        Line2D([0], [0], linestyle="none", marker="o", markeredgecolor="k", markerfacecolor="r", label='Corner Rebars'),
+                        Line2D([0], [0], linestyle="none", marker="o", markeredgecolor="k", markerfacecolor="w", label='Intermediate Rebars'),
+                        ]
+    
     plt.axis("equal")
-    plt.title(f"Section of Specimen {config.id}")
-    plt.savefig(f"{result_dir}/section.png", dpi=300, bbox_inches='tight')
+    plt.axis("off")
+    # plt.title(f"Section of Specimen {config.id}")
+    plt.legend(handles=legend_elements, loc="lower center", ncol=2, fancybox=True, shadow=True, bbox_to_anchor=(0.5, -0.12))
+    plt.savefig(f"{result_dir}/section.svg", bbox_inches="tight", transparent=True)
     
     
     # Deinfe Element and integration
@@ -173,4 +187,4 @@ def visualize_section_and_component(args, result_dir, config):
     plt.xlabel("Length")
     plt.ylabel("Height")
     plt.title("Undeformed Model")
-    plt.savefig(os.path.join(result_dir, "undeformed_model.png"), dpi=300, bbox_inches='tight') 
+    plt.savefig(os.path.join(result_dir, "undeformed_model.svg"), bbox_inches="tight", transparent=True) 

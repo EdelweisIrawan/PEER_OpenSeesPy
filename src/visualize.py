@@ -5,6 +5,7 @@ import os, shutil
 from matplotlib import pyplot as plt
 
 def draw_loop(config, root, result_dir):
+    plt.style.use('dark_background')
     test_data = pd.read_csv(os.path.join(root, "csv", f"{config.id}.csv"))
     test_disp = test_data["Displacement(mm)"].values
     test_shear = test_data["Force(kN)"].values
@@ -25,6 +26,6 @@ def draw_loop(config, root, result_dir):
     ax2.plot(test_disp/L*100, test_shear, color='tab:blue', label=f'Experiment', alpha=0.7)
     ax2.set_xlabel("Drift Ratio (%)")
     plt.title(f"Specimen {config.id}")
-    plt.savefig(f"{result_dir}/shear_disp.png", dpi=300)
-    shutil.copy(f"{result_dir}/shear_disp.png", f"./images/{config.id}_shear_disp.png")
+    plt.savefig(f"{result_dir}/shear_disp.svg", bbox_inches="tight", transparent=True)
+    # shutil.copy(f"{result_dir}/shear_disp.png", f"./images/{config.id}_shear_disp.png")
     plt.close("all")

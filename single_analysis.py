@@ -18,7 +18,7 @@ if __name__ == '__main__':
     # root 
     root = "Peer"
     
-    idx = "073"
+    idx = "001"
 
     # Read specimen configuration
     label = pd.read_csv("./Peer/rectangular_w_mander.csv")
@@ -42,7 +42,7 @@ if __name__ == '__main__':
 
         # args
         args = {
-            "eleType": 2, # force-based = 1; displacement-based = 2
+            "eleType": 1, # force-based = 1; displacement-based = 2
             
             # Concrete model parameters
             "fc": config.concreteStrength,
@@ -55,9 +55,9 @@ if __name__ == '__main__':
             "corner_fy": config.longitudinal_corner_yield,
             "intermediate_fy": config.longitudinal_intermediate_yield,
             "b": 0.025, 
-            "cR0": 12.0,
+            "cR0": 18.0,
             "cR1": 0.925,
-            "cR2": 0.10,
+            "cR2": 0.15,
             
             # Model setting
             "nDim": 2,
