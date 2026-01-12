@@ -1,4 +1,4 @@
-import os, json
+import os, json, argparse
 import pandas as pd
 from datetime import datetime
 
@@ -8,14 +8,18 @@ from src.utils import NumpyEncoder, Namespace2dict, dict2Namespace
 from src.visualize import draw_loop
 
 from src.cyclic_loading import run_cyclic_loading_anaylsis, visualize_section_and_component
-from tqdm import tqdm
 
+
+def parse_args():
+    parser = argparse.ArgumentParser(description="Run Cyclic Lateral Load Analysis")
+    parser.add_argument('--id', type=str, required=True, help='Specimen ID')
+    return parser.parse_args()
 
 
 if __name__ == '__main__':    
     
     # root 
-    idx = "R315"
+    idx = parse_args().id
 
     # Read specimen configuration
     label = pd.read_csv("./Peer/rectangular_w_mander.csv")
