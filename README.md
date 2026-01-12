@@ -43,8 +43,7 @@ The results of the analysis will be saved in the `results/CyclicLoading/<specime
 
 
 ## Simulation Details
-Coming soon.
-
+To be done.
 
 
 **Feel free to reach out if you have any questions or need further assistance!**
