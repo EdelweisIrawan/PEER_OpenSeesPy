@@ -6,7 +6,7 @@ from matplotlib import pyplot as plt
 
 def draw_loop(config, root, result_dir):
     # plt.style.use('dark_background')
-    test_data = pd.read_csv(os.path.join(root, "csv", f"{config.id}.csv"))
+    test_data = pd.read_csv(os.path.join(root, "processed_csv", f"{config.id}.csv"))
     test_disp = test_data["Displacement(mm)"].values
     test_shear = test_data["Force(kN)"].values
     L = config.lMeasured

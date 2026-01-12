@@ -11,27 +11,26 @@ from src.material import defineConcrete, defineSteel
 from src.section import defineSection, defineShearSection
 
 from src.unit import *
-from src.utils import dispProfileWithHist
 
 # Import patches and lines from matplotlib
 from matplotlib.patches import Rectangle
 from matplotlib.lines import Line2D
 
-def run_cyclic_loading_anaylsis(args, config):        
+def run_cyclic_loading_anaylsis(config):        
     # Define the model
     op.wipe()
-    op.model('basic', '-ndm', args.nDim, '-ndf', args.nDof)
+    op.model('basic', '-ndm', config.nDim, '-ndf', config.nDof)
 
     # Define the nodes and elements
-    eleTag, nodeTags = defineNodes(config, args.noEle, args.nDim)
+    eleTag, nodeTags = defineNodes(config.lMeasured, config.noEle, config.nDim)
     
     # Transformation
     geomTransfTag = 1
     op.geomTransf('Corotational', geomTransfTag)
     
     # Define the materials
-    defineConcrete(args)
-    defineSteel(args) 
+    defineConcrete(config)
+    defineSteel(config) 
 
     # Define the sections
     fibSec = defineSection(config)
@@ -41,7 +40,7 @@ def run_cyclic_loading_anaylsis(args, config):
     defineShearSection(config) 
     
     # Deinfe Element and integration
-    defineElements(args.noEle, args.eleType, eleTag, nodeTags, args.numIntPts)
+    defineElements(config.noEle, config.eleType, eleTag, nodeTags, config.numIntPts)
     
     # Define the boundary conditions
     op.fix(nodeTags[0], 1, 1, 1)
@@ -75,8 +74,8 @@ def run_cyclic_loading_anaylsis(args, config):
     op.loadConst('-time', 0.0) # hold gravity constant and restart time
     
     # Define the recorders
-    op.recorder('Node', '-file', f'{args.result_dir}/ReacDOF1_c1.out', '-time', '-node', nodeTags[0], '-dof', 1, 2, 3, 'reaction')
-    op.recorder('Node', '-file', f'{args.result_dir}/DispDOF1_c1.out', '-time', '-node', nodeTags[-1], '-dof', 1, 2, 3, 'disp')
+    op.recorder('Node', '-file', f'{config.result_dir}/ReacDOF1_c1.out', '-time', '-node', nodeTags[0], '-dof', 1, 2, 3, 'reaction')
+    op.recorder('Node', '-file', f'{config.result_dir}/DispDOF1_c1.out', '-time', '-node', nodeTags[-1], '-dof', 1, 2, 3, 'disp')
     
     # Define the cyclic load analysis
     patternTag = 2
@@ -93,7 +92,7 @@ def run_cyclic_loading_anaylsis(args, config):
     
     # Loading profile
     dofLatLoad = 1
-    test_data = pd.read_csv(os.path.join("Peer", "csv", f"{config.id}.csv"))
+    test_data = pd.read_csv(os.path.join("Peer", "processed_csv", f"{config.id}.csv"))
     dispIncrProfile = test_data['Displacement(mm)']
     
     
@@ -123,7 +122,7 @@ def run_cyclic_loading_anaylsis(args, config):
     # Save the simulation results into csv
     if len(disp_hist) == len(dispIncrProfile):
         df = pd.DataFrame({"Time(s)":time_hist, "Displacement(mm)": disp_hist, "Force(kN)": reac_hist})
-        df.to_csv(f"./{args.result_dir}/{config.id}.csv", index=False)
+        df.to_csv(f"./{config.result_dir}/{config.id}.csv", index=False)
     else:
         print("Simulation Failed!!")
     
@@ -138,21 +137,21 @@ def run_cyclic_loading_anaylsis(args, config):
     
     return disp_hist, reac_hist, disp_gt, reac_gt, status
 
-def visualize_section_and_component(args, result_dir, config):
+def visualize_section_and_component(result_dir, config):
     # Define the model
     op.wipe()
-    op.model('basic', '-ndm', args.nDim, '-ndf', args.nDof)
+    op.model('basic', '-ndm', config.nDim, '-ndf', config.nDof)
 
     # Define the nodes and elements
-    eleTag, nodeTags = defineNodes(config, args.noEle, args.nDim)
+    eleTag, nodeTags = defineNodes(config.lMeasured, config.noEle, config.nDim)
     
     # Transformation
     geomTransfTag = 1
     op.geomTransf('Corotational', geomTransfTag)
     
     # Define the materials
-    defineConcrete(args)
-    defineSteel(args) 
+    defineConcrete(config)
+    defineSteel(config) 
 
     # Define the sections
     fibSec = defineSection(config)
@@ -173,14 +172,14 @@ def visualize_section_and_component(args, result_dir, config):
                         ]
     
     plt.axis("equal")
-    plt.axis("off")
-    # plt.title(f"Section of Specimen {config.id}")
-    plt.legend(handles=legend_elements, loc="lower center", ncol=2, fancybox=True, shadow=True, bbox_to_anchor=(0.5, -0.12))
+    # plt.axis("off")
+    plt.title(f"Section of Specimen {config.id}")
+    plt.legend(handles=legend_elements, loc="lower center", ncol=4, fancybox=True, shadow=True, bbox_to_anchor=(0.5, -0.25))
     plt.savefig(f"{result_dir}/section.png", bbox_inches="tight")
     
     
     # Deinfe Element and integration
-    defineElements(args.noEle, args.eleType, eleTag, nodeTags, args.numIntPts)
+    defineElements(config.noEle, config.eleType, eleTag, nodeTags, config.numIntPts)
     
     # Draw
     osv.plot_model(fig_wi_he=(5, 15))

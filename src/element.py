@@ -4,7 +4,7 @@ import math
 from src.unit import *
 
 
-def defineNodes(config, noEle, nDim):
+def defineNodes(lMeasured, noEle, nDim):
     numNodes = noEle + 1
     nCoords = np.zeros([numNodes, nDim])
 
@@ -13,7 +13,7 @@ def defineNodes(config, noEle, nDim):
 
     for i in range(numNodes):
         nCoords[i, 0] = 0.0
-        nCoords[i, 1] = i * config.lMeasured / noEle
+        nCoords[i, 1] = i * lMeasured / noEle
         nodeTags.append(i + 1)
         
     for i in range(noEle):
