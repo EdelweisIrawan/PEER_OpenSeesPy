@@ -8,7 +8,7 @@ from src.utils import listNamespace2dict, Namespace2dict, dict2Namespace
 
 from src.visualize import draw_loop
 
-from cyclic_loading import run_cyclic_loading_anaylsis, visualize_section_and_component
+from src.cyclic_loading import run_cyclic_loading_anaylsis, visualize_section_and_component
 
 # root 
 root = "Peer"
