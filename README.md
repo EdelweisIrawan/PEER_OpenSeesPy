@@ -64,9 +64,8 @@ This repository utilizes OpenSeesPy, an open-source Python module for the OpenSe
    * `perpendicular_numberIntermediateBars`: Defines the number of intermediate bars along the horizontal edges (width side). The total number of bars on this face is calculated as $N_{perp} + 2$ (including corners).
    * `cornerDiameter`: Sets the diameter for the four corner bars, allowing them to be modeled with distinct properties from the rest of the reinforcement.
    * `intermediateDiameter`: Sets the diameter for all intermediate longitudinal bars distributed between the corners.
-   * `cover_parallel`: Specifies the clear cover thickness along the depth axis. This value is used to calculate the core depth: $d_{core} = D - 2 \times \text{cover\_parallel}$.
-   * `cover_perpendicular`: Specifies the clear cover thickness along the width axis. This value is used to calculate the core width: $w_{core} = W - 2 \times \text{cover\_perpendicular}$.
-
+   * `cover_parallel`: Specifies the clear cover thickness along the depth axis. This value is used to calculate the core depth.
+   * `cover_perpendicular`: Specifies the clear cover thickness along the width axis. This value is used to calculate the core width.
 * **Material Constitutive Models**
    Uniaxial constitutive models are employed to capture the cyclic behavior of the materials:
    * **Unconfined and Confined Concrete (Concrete02):** 
