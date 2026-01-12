@@ -30,8 +30,8 @@ def run_cyclic_loading_anaylsis(args, config):
     op.geomTransf('Corotational', geomTransfTag)
     
     # Define the materials
-    defineConcrete(config, args)
-    defineSteel(config, args) 
+    defineConcrete(args)
+    defineSteel(args) 
 
     # Define the sections
     fibSec = defineSection(config)
@@ -41,7 +41,7 @@ def run_cyclic_loading_anaylsis(args, config):
     defineShearSection(config) 
     
     # Deinfe Element and integration
-    defineElements(config, args.noEle, args.eleType, eleTag, nodeTags, args.numIntPts)
+    defineElements(args.noEle, args.eleType, eleTag, nodeTags, args.numIntPts)
     
     # Define the boundary conditions
     op.fix(nodeTags[0], 1, 1, 1)
@@ -123,7 +123,7 @@ def run_cyclic_loading_anaylsis(args, config):
     # Save the simulation results into csv
     if len(disp_hist) == len(dispIncrProfile):
         df = pd.DataFrame({"Time(s)":time_hist, "Displacement(mm)": disp_hist, "Force(kN)": reac_hist})
-        df.to_csv(f"./csv/{config.id}.csv", index=False)
+        df.to_csv(f"./{args.result_dir}/{config.id}.csv", index=False)
     else:
         print("Simulation Failed!!")
     
@@ -151,8 +151,8 @@ def visualize_section_and_component(args, result_dir, config):
     op.geomTransf('Corotational', geomTransfTag)
     
     # Define the materials
-    defineConcrete(config, args)
-    defineSteel(config, args) 
+    defineConcrete(args)
+    defineSteel(args) 
 
     # Define the sections
     fibSec = defineSection(config)
@@ -176,15 +176,15 @@ def visualize_section_and_component(args, result_dir, config):
     plt.axis("off")
     # plt.title(f"Section of Specimen {config.id}")
     plt.legend(handles=legend_elements, loc="lower center", ncol=2, fancybox=True, shadow=True, bbox_to_anchor=(0.5, -0.12))
-    plt.savefig(f"{result_dir}/section.svg", bbox_inches="tight", transparent=True)
+    plt.savefig(f"{result_dir}/section.png", bbox_inches="tight")
     
     
     # Deinfe Element and integration
-    defineElements(config, args.noEle, args.eleType, eleTag, nodeTags, args.numIntPts)
+    defineElements(args.noEle, args.eleType, eleTag, nodeTags, args.numIntPts)
     
     # Draw
     osv.plot_model(fig_wi_he=(5, 15))
     plt.xlabel("Length")
     plt.ylabel("Height")
     plt.title("Undeformed Model")
-    plt.savefig(os.path.join(result_dir, "undeformed_model.svg"), bbox_inches="tight", transparent=True) 
+    plt.savefig(os.path.join(result_dir, "undeformed_model.png"), bbox_inches="tight") 

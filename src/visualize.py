@@ -26,6 +26,5 @@ def draw_loop(config, root, result_dir):
     ax2.plot(test_disp/L*100, test_shear, color='tab:blue', label=f'Experiment', alpha=0.7)
     ax2.set_xlabel("Drift Ratio (%)")
     ax1.set_title(f"Specimen {config.id}")
-    plt.savefig(f"{result_dir}/shear_disp.svg", bbox_inches="tight", transparent=True)
-    # shutil.copy(f"{result_dir}/shear_disp.png", f"./images/{config.id}_shear_disp.png")
+    plt.savefig(f"{result_dir}/shear_disp.png", bbox_inches="tight")
     plt.close("all")

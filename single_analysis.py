@@ -17,12 +17,10 @@ if __name__ == '__main__':
     
     # root 
     root = "Peer"
-    
     idx = "R315"
 
     # Read specimen configuration
     label = pd.read_csv("./Peer/rectangular_w_mander.csv")
-    progress = pd.read_excel("./Progress.xlsx")
 
     
     if os.path.exists("./error.log"):
@@ -78,7 +76,6 @@ if __name__ == '__main__':
             os.makedirs(result_dir)
             
         # Save args
-        args["config"] = config.to_json(orient="index")
         args["result_dir"] = result_dir
         with open(os.path.join(result_dir, "args_init.json"), 'w') as f:
             json.dump(args, f, indent=2)

@@ -6,7 +6,7 @@ from src.unit import *
 def getConcreteEc(fc):
     return 15000.*0.8*math.sqrt(fc*100./9.8)*kgf_cm2
 
-def defineConcrete(config, args):   
+def defineConcrete(args):   
     fc = args.fc
     eps0 = 0.002
     epss = 0.005
@@ -21,7 +21,7 @@ def defineConcrete(config, args):
     op.uniaxialMaterial('Concrete02', 2, fc, eps0, 0.0, epss, 0.1, -0.04*fc, 0.04*fc/(2*fc/getConcreteEc(fc)))
     
 
-def defineSteel(config, args):
+def defineSteel(args):
     Es = 210000 * MPa
     corner_fy = args.corner_fy
     intermediate_fy = args.intermediate_fy

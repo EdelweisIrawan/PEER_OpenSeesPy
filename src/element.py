@@ -25,7 +25,7 @@ def defineNodes(config, noEle, nDim):
     
     return eleTag, nodeTags
         
-def defineElements(config, noEle, eleType, eleTag, nodeTags, numIntPts):
+def defineElements(noEle, eleType, eleTag, nodeTags, numIntPts):
         
     intSchemeTag = 1
     op.beamIntegration('Lobatto', intSchemeTag, 1, numIntPts)
