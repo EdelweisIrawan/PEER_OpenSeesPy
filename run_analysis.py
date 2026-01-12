@@ -23,11 +23,6 @@ if __name__ == '__main__':
 
     # Read specimen configuration
     label = pd.read_csv("./Peer/rectangular_w_mander.csv")
-
-    
-    if os.path.exists("./error.log"):
-        os.remove("./error.log")
-
     
     print("==========================================================================================")
     print(f"Start Cyclic Lateral Load Analysis for Specimen {idx}...")
