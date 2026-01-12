@@ -18,7 +18,7 @@ if __name__ == '__main__':
     # root 
     root = "Peer"
     
-    idx = "001"
+    idx = "R315"
 
     # Read specimen configuration
     label = pd.read_csv("./Peer/rectangular_w_mander.csv")

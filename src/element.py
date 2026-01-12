@@ -30,9 +30,6 @@ def defineElements(config, noEle, eleType, eleTag, nodeTags, numIntPts):
     intSchemeTag = 1
     op.beamIntegration('Lobatto', intSchemeTag, 1, numIntPts)
     
-    
-
-    
     for i in range(noEle):
         if eleType == 1:
             op.element('forceBeamColumn', eleTag[i], nodeTags[i], nodeTags[i+1], 1, intSchemeTag)
