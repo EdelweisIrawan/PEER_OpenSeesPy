@@ -17,8 +17,8 @@ def defineConcrete(config):
     epscu = config.epscu
     
     # uniaxialMaterial('Concrete02', matTag, fpc, epsc0, fpcu, epsU, lambda, ft, Ets)
-    op.uniaxialMaterial('Concrete02', 1, fcc, epscc, fcu, epscu, 0.1, -0.04*fcc, 0.04*fcc/(2*fcc/getConcreteEc(fc)))
-    op.uniaxialMaterial('Concrete02', 2, fc, eps0, 0.0, epss, 0.1, -0.04*fc, 0.04*fc/(2*fc/getConcreteEc(fc)))
+    op.uniaxialMaterial('Concrete02', 1, fcc, epscc, fcu, epscu, 0.1, -0.04*fcc, 0.02 * getConcreteEc(fc))
+    op.uniaxialMaterial('Concrete02', 2, fc, eps0, 0.0, epss, 0.1, -0.04*fc, 0.02 * getConcreteEc(fc))
     
 
 def defineSteel(config):

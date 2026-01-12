@@ -175,7 +175,7 @@ def visualize_section_and_component(result_dir, config):
     # plt.axis("off")
     plt.title(f"Section of Specimen {config.id}")
     plt.legend(handles=legend_elements, loc="lower center", ncol=4, fancybox=True, shadow=True, bbox_to_anchor=(0.5, -0.25))
-    plt.savefig(f"{result_dir}/section.png", bbox_inches="tight")
+    plt.savefig(f"{result_dir}/section.svg", bbox_inches="tight")
     
     
     # Deinfe Element and integration
