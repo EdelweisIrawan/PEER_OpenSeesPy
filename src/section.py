@@ -22,7 +22,7 @@ def defineSection(config, transposed=False):
         intermediateDiameter = config.longitudinal_intermediate_diameter
         n_parallel = config.parallel_numberIntermediateBars + 2
         n_perdendicular = config.perpendicular_numberIntermediateBars + 2
-        cover_parallel = config.perpendicular_clearCover
+        cover_parallel = config.parallel_clearCover
         cover_perpendicular = config.perpendicular_clearCover
     
     hoopDiameter = config.transverse_diameter
@@ -138,4 +138,24 @@ def scaleCoords(coords, n, bar_diameter):
         new_coords.append(temp_coords)
     
     return np.vstack(new_coords)
-    
+
+def locate_key_fibers(fibSec):
+    """
+    從 fibSec 找出三個關鍵材料的座標 (y, z)：
+    matTag 1=圍束核心混凝土, 2=未圍束保護層, 3=角落鋼筋
+    """
+    corner_loc = None
+    core_loc = None
+    cover_loc = None
+    for cmd in fibSec:
+        if cmd[0] == 'patch' and cmd[1] == 'circ' and cmd[2] == 3 and corner_loc is None:
+            # ['patch','circ',matTag,numSubdivCirc,numSubdivRad,y,z,intR,extR,ang1,ang2]
+            corner_loc = (cmd[5], cmd[6])
+        elif cmd[0] == 'patch' and cmd[1] == 'rect' and cmd[2] == 1:
+            # ['patch','rect',1,nfCoreD,nfCoreB,yI,zI,yJ,zJ] -> 核心邊緣 (yJ=Di)
+            core_loc = (cmd[7], 0.0)
+        elif cmd[0] == 'patch' and cmd[1] == 'rect' and cmd[2] == 2:
+            # 保護層有4塊patch(Left/Right/Top/Down)，取yJ最大的那塊(Down, yJ=Do)當最外緣纖維
+            if cover_loc is None or cmd[7] > cover_loc[0]:
+                cover_loc = (cmd[7], 0.0)
+    return corner_loc, core_loc, cover_loc

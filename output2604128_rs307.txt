@@ -1,0 +1,6 @@
+==========================================================================================
+Start Cyclic Lateral Load Analysis for Specimen c2t...
+Number of bars match!!!
+Number of bars match!!!
+Gravity Analysis Successful!!
+Cyclic Lateral Load Analysis for Specimen c2t Success!!

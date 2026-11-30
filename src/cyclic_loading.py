@@ -8,7 +8,7 @@ from tqdm import tqdm
 
 from src.element import defineNodes, defineElements
 from src.material import defineConcrete, defineSteel
-from src.section import defineSection, defineShearSection
+from src.section import defineSection, defineShearSection, locate_key_fibers  # 多 import 這個
 
 from src.unit import *
 
@@ -35,6 +35,8 @@ def run_cyclic_loading_anaylsis(config):
     # Define the sections
     fibSec = defineSection(config)
     osv.fib_sec_list_to_cmds(fibSec)
+    corner_loc, core_loc, cover_loc = locate_key_fibers(fibSec)   # <- 新增
+
     
     # Define shear force-deformation relationship   
     defineShearSection(config) 
@@ -100,6 +102,9 @@ def run_cyclic_loading_anaylsis(config):
     disp_hist = []
     reac_hist = []
     time_hist = []
+    corner_stress_hist, corner_strain_hist = [], []               # <- 新增
+    core_stress_hist, core_strain_hist = [], []                    # <- 新增
+    cover_strain_hist = []                                         # <- 新增
     
     d0  = 0.0
     # Run the cyclic load analysis
@@ -114,6 +119,16 @@ def run_cyclic_loading_anaylsis(config):
         disp_hist.append(op.nodeDisp(nodeTags[-1], 1))
         reac_hist.append(-op.nodeReaction(nodeTags[0], 1)/1000.)
         time_hist.append(op.getTime())
+
+        # 取基底斷面 (section 1，Lobatto積分下對應柱底固定端，也就是最大彎矩/塑鉸位置)
+        corner_resp = op.eleResponse(eleTag[0], 'section', 1, 'fiber', corner_loc[0], corner_loc[1], 'stressStrain')
+        core_resp   = op.eleResponse(eleTag[0], 'section', 1, 'fiber', core_loc[0],   core_loc[1],   'stressStrain')
+        cover_resp  = op.eleResponse(eleTag[0], 'section', 1, 'fiber', cover_loc[0],  cover_loc[1],  'stressStrain')
+
+        corner_stress_hist.append(corner_resp[0]); corner_strain_hist.append(corner_resp[1])
+        core_stress_hist.append(core_resp[0]);     core_strain_hist.append(core_resp[1])
+        cover_strain_hist.append(cover_resp[1])
+
         if status < 0:
             break
         else:
@@ -121,7 +136,15 @@ def run_cyclic_loading_anaylsis(config):
 
     # Save the simulation results into csv
     if len(disp_hist) == len(dispIncrProfile):
-        df = pd.DataFrame({"Time(s)":time_hist, "Displacement(mm)": disp_hist, "Force(kN)": reac_hist})
+        df = pd.DataFrame({
+            "Displacement (mm)": disp_hist,
+            "Force (kN)": reac_hist,
+            "角落鋼筋 σ (MPa)": corner_stress_hist,
+            "角落鋼筋 ε": corner_strain_hist,
+            "核心混凝土(圍束) σ (MPa)": core_stress_hist,
+            "核心混凝土(圍束) ε": core_strain_hist,
+            "保護層混凝土(未圍束) ε": cover_strain_hist,
+        })
         df.to_csv(f"./{config.result_dir}/{config.id}.csv", index=False)
     else:
         print("Simulation Failed!!")
